@@ -1,20 +1,15 @@
-import { ToggleButton, ToggleButtonGroup } from "@mui/material";
-
-const filters = ["All", "Placement", "Result", "Event"];
-
-export function NotificationFilter({ value, onChange }) {
+function NotificationFilter({ type, setType }) {
   return (
-    <ToggleButtonGroup
-      value={value}
-      exclusive
-      size="small"
-      sx={{ flexWrap: "wrap", gap: 0.5 }}
+    <select
+      value={type}
+      onChange={(e) => setType(e.target.value)}
     >
-      {filters.map((type) => (
-        <ToggleButton value={type} sx={{ textTransform: "none", px: 2 }}>
-          {type}
-        </ToggleButton>
-      ))}
-    </ToggleButtonGroup>
+      <option value="">All</option>
+      <option value="Placement">Placement</option>
+      <option value="Result">Result</option>
+      <option value="Event">Event</option>
+    </select>
   );
 }
+
+export default NotificationFilter;
